@@ -2,7 +2,6 @@ import pytest
 from app.models import User, Todo, Item
 from app.errors import NotFound, Conflict, Unauthorized
 def test_item_default_done_false():
-    # ενα νεο item δεν ειναι ολοκληρωμενο
     assert Item(name="γαλα").done is False
 def test_todo_default_xoris_items():
     t = Todo(title="σουπερ μαρκετ", created_by=1)

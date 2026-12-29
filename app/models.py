@@ -1,5 +1,4 @@
 from dataclasses import dataclass, field
-# καθαρα domain αντικειμενα, χωρις εξαρτηση απο βαση η http
 @dataclass
 class User:
     email: str
