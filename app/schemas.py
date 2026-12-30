@@ -1,8 +1,8 @@
 from pydantic import BaseModel, ConfigDict, Field
 class TodoIn(BaseModel):
-    title: str = Field(min_length=1, max_length=255, examples=["Αγορες"])
+    title: str = Field(min_length=1, max_length=255, examples=["Shopping"])
 class ItemIn(BaseModel):
-    name: str = Field(min_length=1, max_length=255, examples=["Γαλα"])
+    name: str = Field(min_length=1, max_length=255, examples=["Milk"])
     done: bool = False
 class ItemOut(BaseModel):
     model_config = ConfigDict(from_attributes=True)
