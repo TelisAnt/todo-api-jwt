@@ -1,5 +1,6 @@
 # Todo REST API (Θεμα 2)
 REST API for todo lists with items, built with FastAPI. Layers: controller, service, repository.
+Live: https://todo-api-jwt.onrender.com/docs
 ## Run locally
 ```
 python3 -m venv .venv && source .venv/bin/activate
