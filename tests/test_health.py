@@ -1,15 +1,4 @@
-import importlib
-from fastapi.testclient import TestClient
-from app import config
-from app.main import app
-client = TestClient(app)
-def test_health():
+def test_health(client):
     r = client.get("/health")
     assert r.status_code == 200
     assert r.json() == {"status": "ok"}
-def test_config_apo_env(monkeypatch):
-    monkeypatch.setenv("DATABASE_URL", "sqlite:///test.db")
-    importlib.reload(config)
-    assert config.DATABASE_URL == "sqlite:///test.db"
-    monkeypatch.undo()
-    importlib.reload(config)

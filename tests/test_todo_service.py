@@ -5,33 +5,33 @@ from app.services.todo_service import TodoService
 @pytest.fixture
 def service():
     return TodoService(MemoryTodoRepository())
-def test_create_and_list_only_own(service):
+def test_dimiourgia_kai_lista_mono_dika_mou(service):
     service.create(1, "a")
     service.create(2, "b")
     assert [t.title for t in service.list_todos(1)] == ["a"]
-def test_get_ksenou_todo(service):
+def test_todo_allou_xristi(service):
     t = service.create(1, "a")
     with pytest.raises(NotFound):
         service.get(2, t.id)
     with pytest.raises(NotFound):
         service.get(1, 99)
-def test_update(service):
+def test_enimerosi(service):
     t = service.create(1, "a")
     assert service.update(1, t.id, "b").title == "b"
     with pytest.raises(NotFound):
         service.update(2, t.id, "c")
-def test_delete_svinei_kai_ta_items(service):
+def test_diagrafi_svinei_ta_items(service):
     t = service.create(1, "a")
     service.add_item(1, t.id, "x")
     service.delete(1, t.id)
     with pytest.raises(NotFound):
         service.get(1, t.id)
-def test_delete_ksenou_todo_den_to_svinei(service):
+def test_diagrafi_todo_allou_xristi(service):
     t = service.create(1, "a")
     with pytest.raises(NotFound):
         service.delete(2, t.id)
     assert service.get(1, t.id).title == "a"
-def test_item_crud(service):
+def test_items_crud(service):
     t = service.create(1, "a")
     i = service.add_item(1, t.id, "x")
     assert i.done is False
@@ -41,7 +41,7 @@ def test_item_crud(service):
     service.delete_item(1, t.id, i.id)
     with pytest.raises(NotFound):
         service.get_item(1, t.id, i.id)
-def test_items_ksenou_todo(service):
+def test_items_todo_allou_xristi(service):
     t = service.create(1, "a")
     i = service.add_item(1, t.id, "x")
     with pytest.raises(NotFound):
